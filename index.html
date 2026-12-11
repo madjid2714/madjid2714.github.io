@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Portfolio de Mohamed Madjid Meddah — Python, Django, Odoo, sistemas Linux y DevOps. Bilbao, España / Francia / remoto.">
+<link rel="icon" href="data:,">
+<title>Mohamed Madjid Meddah — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eaf0f4; --ink:#0d1b26; --muted:#51636f;
+  --line:#d5dee5; --accent:#0b7a6e; --accent-ink:#ffffff; --accent-soft:#dff2ee;
+  --amber:#e8a33d; --blue:#2563a8; --term:#0b1c29; --term-ink:#d7e6ef;
+  --shadow:0 18px 44px rgba(13,35,52,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a141d; --surface:#101f2c; --surface2:#16293a; --ink:#e8f0f5; --muted:#9db2c0;
+    --line:#24394c; --accent:#2ec4b0; --accent-ink:#06231f; --accent-soft:#123b38;
+    --amber:#f0b356; --blue:#6aa9dd; --term:#07131d; --term-ink:#d7e6ef;
+    --shadow:0 18px 44px rgba(0,0,0,.38);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:2.25rem}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* ---------- Nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:18px;padding:12px 22px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.brand .mark{
+  width:38px;height:38px;border-radius:10px;background:var(--term);color:#7fe3d2;
+  display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;flex:none;
+}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;letter-spacing:.04em}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;padding:9px 11px;border-radius:8px}
+.nav-links a:hover{color:var(--ink);background:var(--surface2)}
+.lang{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang button{
+  border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;
+  padding:6px 13px;border-radius:999px;min-height:2rem;letter-spacing:.03em;
+}
+.lang button[aria-pressed="true"]{background:var(--term);color:#7fe3d2}
+.brand .short{display:none}
+@media(max-width:860px){.nav-links{display:none}.lang{margin-left:auto}.brand small{display:none}}
+@media(max-width:640px){
+  .nav-in{gap:10px;padding:10px 14px}
+  .brand{gap:9px;min-width:0}
+  .brand .full{display:none}
+  .brand .short{display:inline}
+  .lang button{padding:6px 10px}
+  .term pre{font-size:11.8px;padding:16px 16px 6px;white-space:pre-wrap;word-break:break-word}
+  .term-status{margin:8px 12px 14px;font-size:12px}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;
+  mask-image:radial-gradient(ellipse 90% 80% at 70% 20%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 70% 20%,#000 30%,transparent 75%);
+}
+.hero-in{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:52px;padding:72px 22px 0;max-width:1180px;margin:0 auto}
+.avail{
+  display:inline-flex;align-items:center;gap:9px;background:var(--accent-soft);color:var(--ink);
+  border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+  font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;
+}
+.avail .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+h1{font-size:clamp(2.5rem,5.6vw,4.1rem);line-height:1.04;letter-spacing:-.028em;margin:22px 0 6px;font-weight:800}
+h1 .surname{color:var(--accent)}
+.role{font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:600;color:var(--muted);margin:0 0 18px}
+.pitch{font-size:1.08rem;color:var(--muted);max-width:56ch;margin:0 0 28px}
+.pitch strong{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;
+  padding:13px 22px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  transition:transform .15s ease,border-color .15s ease;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.loc{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted);margin:0}
+.loc b{color:var(--amber)}
+
+/* terminal card */
+.term{
+  background:var(--term);color:var(--term-ink);border-radius:18px;box-shadow:var(--shadow);
+  overflow:hidden;align-self:start;border:1px solid rgba(255,255,255,.08);
+}
+.term-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.09)}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term-bar .r{background:#e0655a}.term-bar .y{background:#e8a33d}.term-bar .g{background:#3fae8a}
+.term-bar span{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#8fb0c4}
+.term pre{margin:0;padding:20px 22px 8px;font-family:"IBM Plex Mono",monospace;font-size:13.8px;line-height:1.75;overflow-x:auto}
+.t-kw{color:#7fe3d2}.t-str{color:#f0c475}.t-fn{color:#8fc3ee}.t-cm{color:#6d8a9c}
+.term-status{
+  margin:10px 16px 18px;padding:13px 16px;border-radius:12px;background:rgba(46,196,176,.12);
+  border:1px solid rgba(46,196,176,.35);font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.65;
+}
+.term-status b{color:#7fe3d2;font-weight:600}
+
+/* stats */
+.stats{
+  position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  max-width:1180px;margin:56px auto 0;padding:0 22px;
+}
+.stat{border-top:2px solid var(--ink);padding:18px 18px 34px 0}
+.stat .n{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stat .n em{font-style:normal;color:var(--accent)}
+.stat .l{color:var(--muted);font-size:14px;font-weight:500}
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;gap:38px;padding-top:48px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding-bottom:24px}
+}
+
+/* ---------- Sections ---------- */
+section{padding:76px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:15px}
+h2{font-size:clamp(1.7rem,3.4vw,2.35rem);letter-spacing:-.022em;line-height:1.15;margin:0;font-weight:800}
+.sec-sub{color:var(--muted);max-width:68ch;margin:0 0 36px;font-size:1.02rem}
+
+/* role tracks */
+.tracks{border-top:1px solid var(--line)}
+.track{
+  display:grid;grid-template-columns:74px 1fr 1.25fr;gap:26px;align-items:start;
+  padding:30px 6px;border-bottom:1px solid var(--line);
+}
+.track .idx{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--muted);padding-top:6px}
+.track h3{margin:0 0 6px;font-size:1.3rem;letter-spacing:-.015em}
+.track .where{color:var(--accent);font-weight:700;font-size:13.5px;font-family:"IBM Plex Mono",monospace}
+.track p{margin:2px 0 0;color:var(--muted)}
+.track p b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.track{grid-template-columns:44px 1fr}.track p{grid-column:2}}
+
+/* spoken languages */
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.lang-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.lang-card .name{font-weight:800;font-size:1.08rem}
+.lang-card .lvl{color:var(--muted);font-size:14px}
+.lang-card .bar{height:5px;border-radius:99px;background:var(--surface2);margin-top:12px;overflow:hidden}
+.lang-card .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+@media(max-width:760px){.langs{grid-template-columns:repeat(2,1fr)}}
+
+/* experience */
+.xp{display:grid;grid-template-columns:190px 1fr;gap:30px;padding:32px 0;border-top:1px solid var(--line)}
+.xp:first-of-type{border-top:0;padding-top:6px}
+.xp .when{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--muted);padding-top:5px}
+.xp .when b{display:block;color:var(--ink);font-size:15px}
+.xp h3{margin:0;font-size:1.32rem;letter-spacing:-.015em}
+.xp .org{color:var(--accent);font-weight:700;margin:3px 0 14px}
+.xp ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.xp li{position:relative;padding-left:22px;color:var(--muted)}
+.xp li::before{content:"▸";position:absolute;left:2px;color:var(--amber);font-size:13px;top:3px}
+.xp li b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.xp{grid-template-columns:1fr;gap:10px}}
+
+/* featured projects */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.proj{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.proj:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.proj.wide{grid-column:1/-1}
+.proj-visual{
+  min-height:128px;padding:22px 26px;display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;position:relative;overflow:hidden;
+}
+.proj-visual::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);
+  background-size:34px 34px;
+}
+.v-net{background:linear-gradient(120deg,#0b3b4a,#0b7a6e)}
+.v-news{background:linear-gradient(120deg,#123a63,#2563a8)}
+.v-pfe{background:linear-gradient(120deg,#4a3565,#7a4a8c)}
+.v-flask{background:linear-gradient(120deg,#5c3d12,#b97a1e)}
+.proj-visual .glyph{
+  position:absolute;top:14px;right:22px;font-family:"IBM Plex Mono",monospace;color:rgba(255,255,255,.85);
+  font-size:15px;font-weight:600;text-align:right;line-height:1.5;
+}
+.chip{
+  position:relative;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);
+  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;
+}
+.proj-body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.proj h3{margin:0;font-size:1.28rem;letter-spacing:-.015em;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.stars{color:var(--amber);font-weight:700;font-size:14px;font-family:"IBM Plex Mono",monospace}
+.proj .kind{color:var(--accent);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.07em}
+.proj p{margin:0;color:var(--muted);flex:1}
+.proj p b{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:3px 10px;font-size:12.5px;font-weight:600;font-family:"IBM Plex Mono",monospace}
+.repo-link{
+  display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--accent);text-decoration:none;
+  padding:8px 0 2px;font-size:15px;width:fit-content;
+}
+.repo-link:hover{text-decoration:underline}
+@media(max-width:760px){.feat{grid-template-columns:1fr}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.skill-group{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.skill-group h3{margin:0 0 4px;font-size:1.14rem;letter-spacing:-.01em}
+.skill-group .hint{color:var(--muted);font-size:14px;margin:0 0 18px}
+.skill-group .tags .tag{font-size:13px;padding:6px 12px;border-radius:9px}
+.skill-group .tags .tag.hot{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink)}
+@media(max-width:760px){.skills{grid-template-columns:1fr}}
+
+/* education */
+.edu{display:grid;grid-template-columns:110px 1fr auto;gap:26px;align-items:baseline;padding:26px 6px;border-top:1px solid var(--line)}
+.edu:last-child{border-bottom:1px solid var(--line)}
+.edu .yr{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);font-size:1.05rem}
+.edu h3{margin:0 0 3px;font-size:1.16rem;letter-spacing:-.01em}
+.edu p{margin:0;color:var(--muted);font-size:15px}
+.edu .badge{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;background:var(--surface2);
+  border:1px solid var(--line);padding:5px 12px;border-radius:999px;white-space:nowrap;
+}
+@media(max-width:700px){.edu{grid-template-columns:70px 1fr}.edu .badge{grid-column:2;justify-self:start}}
+
+/* repositories */
+.repo-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;font-size:14px;
+  padding:9px 17px;border-radius:999px;
+}
+.filters button[aria-pressed="true"]{background:var(--term);color:#7fe3d2;border-color:var(--term)}
+.search{margin-left:auto;position:relative}
+.search input{
+  font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:10px 18px 10px 40px;min-height:2.75rem;width:250px;max-width:100%;
+}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.repo-count{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin:0 0 16px}
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.repo{
+  background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:20px;
+  display:flex;flex-direction:column;gap:8px;text-decoration:none;
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.repo:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow)}
+.repo .r-top{display:flex;align-items:center;gap:9px}
+.repo .r-ico{color:var(--muted);flex:none;display:grid;place-items:center}
+.repo .r-name{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;word-break:break-all}
+.repo .r-desc{color:var(--muted);font-size:14.5px;line-height:1.55;flex:1;margin:0}
+.repo .r-meta{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.repo .r-meta .langdot{display:inline-flex;align-items:center;gap:6px}
+.repo .r-meta .langdot i{width:10px;height:10px;border-radius:50%;display:block}
+.repo .r-meta .st{color:var(--amber);font-weight:700}
+.repo-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 20px;border:1px dashed var(--line);border-radius:15px}
+@media(max-width:960px){.repos{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.repos{grid-template-columns:1fr}.search{margin-left:0;width:100%}.search input{width:100%}}
+
+/* contact */
+.contact{
+  margin:84px 0 0;background:var(--term);color:var(--term-ink);border-radius:24px;
+  padding:56px clamp(26px,6vw,64px);position:relative;overflow:hidden;
+}
+.contact::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 80% 100% at 85% 0%,#000,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 100% at 85% 0%,#000,transparent 70%);
+}
+.contact>*{position:relative}
+.contact h2{color:#fff}
+.contact .c-sub{color:#a9c2d2;max-width:62ch;margin:14px 0 30px;font-size:1.05rem}
+.contact .c-sub b{color:#7fe3d2}
+.c-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn.light{background:#fff;color:#0b1c29;border-color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn.ghost:hover{border-color:#7fe3d2}
+.copy-msg{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:#7fe3d2;min-height:1.4em;margin:14px 0 0}
+.c-meta{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);
+  font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:#a9c2d2}
+.c-meta b{color:#fff;font-weight:600}
+
+footer{padding:40px 0 46px;color:var(--muted);font-size:14px}
+.foot-in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+footer a{color:var(--muted);font-weight:600;text-decoration:none;padding:8px 0;display:inline-block}
+footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">M³</span>
+      <span><span class="full">Mohamed Madjid Meddah</span><span class="short">Madjid Meddah</span><small data-i18n="brandSub">Python · Odoo · Sistemas</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#about" data-i18n="navAbout">Perfil</a>
+      <a href="#experience" data-i18n="navXp">Experiencia</a>
+      <a href="#projects" data-i18n="navProjects">Proyectos</a>
+      <a href="#skills" data-i18n="navSkills">Competencias</a>
+      <a href="#repos" data-i18n="navRepos">Repositorios</a>
+      <a href="#contact" data-i18n="navContact">Contacto</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Idioma / Langue">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <span class="avail"><span class="dot" aria-hidden="true"></span><span data-i18n="avail">Disponible para nuevas oportunidades</span></span>
+      <h1>Mohamed Madjid<br><span class="surname">Meddah</span></h1>
+      <p class="role" data-i18n="role">Ingeniero de desarrollo de software</p>
+      <p class="pitch" data-i18n-html="pitch">Desarrollador de aplicaciones con <strong>4 años de experiencia</strong> en empresas de servicios digitales, especializado en <strong>Python y Odoo</strong>, con una base sólida en administración de sistemas Linux, DevOps y soporte informático. Acostumbrado a equipos multidisciplinarios y a proyectos innovadores de código abierto.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects"><span data-i18n="ctaProjects">Ver proyectos</span> ↓</a>
+        <a class="btn" href="#contact" data-i18n="ctaContact">Contactar</a>
+        <a class="btn" href="https://github.com/madjid2714" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohamed-meddah-a26288136" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <p class="loc"><b>◎</b> <span data-i18n="locLine">Bilbao · España / Francia / remoto</span></p>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>madjid@bilbao: ~/profile.py</span></div>
+      <pre><span class="t-kw">class</span> <span class="t-fn">Developer</span>:
+    name    = <span class="t-str">"Mohamed Madjid Meddah"</span>
+    stack   = [<span class="t-str">"Python"</span>, <span class="t-str">"Django"</span>, <span class="t-str">"Odoo"</span>]
+    systems = [<span class="t-str">"Linux"</span>, <span class="t-str">"Docker"</span>, <span class="t-str">"Proxmox"</span>]
+    langs   = [<span class="t-str">"ar"</span>, <span class="t-str">"fr"</span>, <span class="t-str">"en"</span>, <span class="t-str">"es"</span>]
+
+<span class="t-cm"># backend · ERP · infraestructura</span></pre>
+      <div class="term-status">$ status --open-to-work<br><b>→</b> <span data-i18n="termStatus">Python / Odoo / Sistemas IT — España · Francia · remoto</span></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">4<em>+</em></div><div class="l" data-i18n="stat1">años de experiencia en servicios digitales</div></div>
+    <div class="stat"><div class="n">V8–V16</div><div class="l" data-i18n="stat2">versiones de Odoo instaladas y mantenidas</div></div>
+    <div class="stat"><div class="n">16</div><div class="l" data-i18n="stat3">repositorios públicos en GitHub</div></div>
+    <div class="stat"><div class="n">4</div><div class="l" data-i18n="stat4">idiomas: árabe, francés, inglés y español</div></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="no">01</span><h2 data-i18n="aboutTitle">Un perfil entre el código y la infraestructura</h2></div>
+    <p class="sec-sub" data-i18n="aboutSub">Mi recorrido combina desarrollo de aplicaciones, ERP y administración de sistemas. Esa triple mirada me permite construir una herramienta de negocio, desplegarla y mantenerla en producción. Busco puestos de Python backend/full-stack, desarrollador Odoo y sistemas/soporte IT en España y Francia, también en remoto.</p>
+    <div class="tracks">
+      <article class="track">
+        <span class="idx">/01</span>
+        <div><h3 data-i18n="track1T">Python backend &amp; full-stack</h3><span class="where">Django · Flask · REST</span></div>
+        <p data-i18n-html="track1P">Aplicaciones web y APIs con <b>Django / Django REST Framework</b> y <b>Flask</b>, bases de datos SQL y front-end con JavaScript, HTML/CSS. Análisis de necesidades y desarrollo de herramientas de negocio a medida.</p>
+      </article>
+      <article class="track">
+        <span class="idx">/02</span>
+        <div><h3 data-i18n="track2T">Desarrollador Odoo / ERP</h3><span class="where">Odoo V8 → V16</span></div>
+        <p data-i18n-html="track2P">Instalación, configuración y <b>actualización de módulos Odoo</b> de la V8 a la V16, corrección de errores, pruebas funcionales y documentación, con integración y despliegue mediante GitLab y Docker.</p>
+      </article>
+      <article class="track">
+        <span class="idx">/03</span>
+        <div><h3 data-i18n="track3T">Sistemas y soporte IT</h3><span class="where">Linux · Redes · Virtualización</span></div>
+        <p data-i18n-html="track3P">Administración <b>Linux (Debian/Ubuntu)</b>, redes locales, virtualización con <b>Docker, KVM y Proxmox</b>, monitorización, copias de seguridad y mantenimiento y soporte microinformático.</p>
+      </article>
+    </div>
+    <div class="langs" id="spokenLangs"></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head"><span class="no">02</span><h2 data-i18n="xpTitle">Experiencia laboral</h2></div>
+    <p class="sec-sub" data-i18n="xpSub">Tres etapas complementarias: desarrollo freelance, administración de sistemas y desarrollo ERP.</p>
+
+    <article class="xp">
+      <div class="when"><b>2023 — 2025</b><span data-i18n="xp1Where">Mauricio · Freelance</span></div>
+      <div>
+        <h3 data-i18n="xp1T">Programador informático</h3>
+        <p class="org">Digitalia / Dig &amp; IT</p>
+        <ul>
+          <li data-i18n-html="xp1a">Análisis de necesidades con el cliente y traducción a <b>herramientas de negocio</b>.</li>
+          <li data-i18n-html="xp1b">Desarrollo de aplicaciones con <b>Django</b>.</li>
+          <li data-i18n-html="xp1c">Trabajo en equipo multidisciplinario, en un entorno de servicios digitales.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="xp">
+      <div class="when"><b>2022 — 2024</b><span data-i18n="xp2Where">Argelia</span></div>
+      <div>
+        <h3 data-i18n="xp2T">Administrador de sistemas</h3>
+        <p class="org">Elosys Sarl</p>
+        <ul>
+          <li data-i18n-html="xp2a">Instalación y supervisión de aplicaciones en entorno <b>Linux</b>.</li>
+          <li data-i18n-html="xp2b">Automatización de tareas de desarrollo y <b>despliegue de software</b>.</li>
+          <li data-i18n-html="xp2c">Monitorización de infraestructura: rendimiento, errores y fallos.</li>
+          <li data-i18n-html="xp2d">Sistemas de <b>copia de seguridad y restauración</b>; virtualización con Docker, KVM y Proxmox.</li>
+          <li data-i18n-html="xp2e">Formación de nuevos becarios.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="xp">
+      <div class="when"><b>2021 — 2022</b><span data-i18n="xp3Where">Argelia</span></div>
+      <div>
+        <h3 data-i18n="xp3T">Desarrollador Odoo / Python</h3>
+        <p class="org">Elosys Sarl</p>
+        <ul>
+          <li data-i18n-html="xp3a">Escritura de código según especificaciones, análisis y <b>corrección de errores</b>.</li>
+          <li data-i18n-html="xp3b">Actualización y versionado de <b>módulos Odoo</b>; instalación y configuración del ERP (V8 a V16).</li>
+          <li data-i18n-html="xp3c">Documentación y <b>pruebas funcionales</b>.</li>
+          <li data-i18n-html="xp3d">Integración y despliegue con <b>GitLab y Docker</b>.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section id="projects">
+    <div class="sec-head"><span class="no">03</span><h2 data-i18n="projTitle">Proyectos destacados</h2></div>
+    <p class="sec-sub" data-i18n="projSub">Una selección de mi GitHub que resume mi perfil: redes, backend Django, gestión con PHP y APIs con Flask.</p>
+    <div class="feat">
+
+      <article class="proj wide">
+        <div class="proj-visual v-net">
+          <span class="glyph">192.168.0.0/16<br>VLAN 10 · 20 · 30</span>
+          <span class="chip">VLANs</span><span class="chip">IPv4</span><span class="chip">Packet Tracer</span><span class="chip">260 m²</span>
+        </div>
+        <div class="proj-body">
+          <span class="kind" data-i18n="p1Kind">Redes locales · 2026</span>
+          <div class="proj-top"><h3>madvora-presentacion</h3><span class="stars">★ 1</span></div>
+          <p data-i18n-html="p1Desc">Presentación interactiva <b>trilingüe</b> del proyecto de red local de dos plantas (certificación IFCT0209) para <b>Madvora Services</b>: 15 profesionales en 260 m², con diseño de VLANs, direccionamiento IPv4, seguridad, cableado estructurado, presupuesto y simulación en Packet Tracer.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag" data-i18n="tagNet">Redes locales</span><span class="tag">VLAN</span><span class="tag" data-i18n="tagSec">Seguridad</span><span class="tag">IFCT0209</span></div>
+          <a class="repo-link" href="https://github.com/madjid2714/madvora-presentacion" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver en GitHub</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-visual v-news">
+          <span class="glyph">GET /api/news/<br>200 OK</span>
+          <span class="chip">Django REST</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span>
+        </div>
+        <div class="proj-body">
+          <span class="kind" data-i18n="p2Kind">Backend · API</span>
+          <div class="proj-top"><h3>news_api</h3><span class="stars">★ 2</span></div>
+          <p data-i18n-html="p2Desc">Panel de últimas noticias con <b>Django y Django REST Framework</b> sobre PostgreSQL (front-end Angular previsto), con Celery, documentación Swagger, despliegue con Docker y <b>optimización de la base de datos</b>.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">Celery</span><span class="tag">Swagger</span></div>
+          <a class="repo-link" href="https://github.com/madjid2714/news_api" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver en GitHub</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-visual v-pfe">
+          <span class="glyph">PFE → asignado ✓</span>
+          <span class="chip">PHP</span><span class="chip" data-i18n="chipMgmt">Gestión</span>
+        </div>
+        <div class="proj-body">
+          <span class="kind" data-i18n="p3Kind">Aplicación web · Mi repo más estrellado</span>
+          <div class="proj-top"><h3>pfe_management_system</h3><span class="stars">★ 11</span></div>
+          <p data-i18n-html="p3Desc">Sistema en <b>PHP</b> que automatiza la <b>gestión y asignación de proyectos de fin de estudios</b> (PFE). Es mi repositorio más estrellado en GitHub.</p>
+          <div class="tags"><span class="tag">PHP</span><span class="tag">SQL</span><span class="tag" data-i18n="tagAuto">Automatización</span></div>
+          <a class="repo-link" href="https://github.com/madjid2714/pfe_management_system" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver en GitHub</span> ↗</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-visual v-flask">
+          <span class="glyph">Flask · SQLite<br>Chinook.db</span>
+          <span class="chip">Flask</span><span class="chip">REST API</span><span class="chip">SQLite</span>
+        </div>
+        <div class="proj-body">
+          <span class="kind" data-i18n="p4Kind">Backend · API REST</span>
+          <div class="proj-top"><h3>flask_simple_API</h3><span class="stars">★ 2</span></div>
+          <p data-i18n-html="p4Desc">API REST con <b>Flask</b> que expone, según la ruta solicitada, la información de una base de datos <b>SQLite (Chinook)</b>.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">REST</span></div>
+          <a class="repo-link" href="https://github.com/madjid2714/flask_simple_API" target="_blank" rel="noopener"><span data-i18n="viewRepo">Ver en GitHub</span> ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head"><span class="no">04</span><h2 data-i18n="skillsTitle">Competencias técnicas</h2></div>
+    <p class="sec-sub" data-i18n="skillsSub">Del lenguaje al servidor: lo que uso para construir, desplegar y mantener aplicaciones.</p>
+    <div class="skills">
+      <div class="skill-group">
+        <h3 data-i18n="sk1T">Lenguajes e integración</h3>
+        <p class="hint" data-i18n="sk1H">Mi caja de herramientas diaria, con Python a la cabeza.</p>
+        <div class="tags">
+          <span class="tag hot">Python</span><span class="tag">PHP</span><span class="tag">Bash</span>
+          <span class="tag">JavaScript</span><span class="tag">C / C++</span><span class="tag">SQL</span>
+          <span class="tag">HTML / CSS</span><span class="tag">XML / JSON / QWeb</span>
+          <span class="tag">API REST</span><span class="tag">n8n</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3 data-i18n="sk2T">Frameworks y ERP</h3>
+        <p class="hint" data-i18n="sk2H">Aplicaciones de negocio y APIs listas para producción.</p>
+        <div class="tags">
+          <span class="tag hot">Odoo V8–V16</span><span class="tag hot">Django</span>
+          <span class="tag">Django REST Framework</span><span class="tag">Flask</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3 data-i18n="sk3T">DevOps y servidores</h3>
+        <p class="hint" data-i18n="sk3H">Versionado, contenedores y servicios web seguros.</p>
+        <div class="tags">
+          <span class="tag hot">Docker / Compose</span><span class="tag">Git</span><span class="tag">GitLab</span>
+          <span class="tag">GitHub</span><span class="tag">Kubernetes</span><span class="tag">Apache</span>
+          <span class="tag">Nginx</span><span class="tag">SSH</span><span class="tag">SSL / TLS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3 data-i18n="sk4T">Sistemas, redes y soporte</h3>
+        <p class="hint" data-i18n="sk4H">Infraestructura virtualizada y soporte microinformático.</p>
+        <div class="tags">
+          <span class="tag hot">Linux Debian / Ubuntu</span><span class="tag">Windows</span>
+          <span class="tag">KVM / Virsh</span><span class="tag">Proxmox</span><span class="tag">iptables</span>
+          <span class="tag">LDAP</span><span class="tag">pfSense</span>
+          <span class="tag" data-i18n="tagLocalNet">Redes locales</span>
+          <span class="tag" data-i18n="tagSupport">Mantenimiento y soporte IT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-head"><span class="no">05</span><h2 data-i18n="eduTitle">Formación</h2></div>
+    <p class="sec-sub" data-i18n="eduSub">Base universitaria en informática, completada con una especialización en sistemas microinformáticos en Bilbao.</p>
+    <div>
+      <article class="edu">
+        <span class="yr">2026</span>
+        <div>
+          <h3 data-i18n="edu1T">Sistemas Microinformáticos (IFCT0209) — especialidad completa</h3>
+          <p>Gaztaroa-Sartu Koop. Elk. CE Bilbo · Bilbao</p>
+        </div>
+        <span class="badge" data-i18n="edu1B">Certificado profesional</span>
+      </article>
+      <article class="edu">
+        <span class="yr">2021</span>
+        <div>
+          <h3 data-i18n="edu2T">Máster en Informática — Ingeniería de Sistemas de Información</h3>
+          <p data-i18n="edu2P">Universidad Abdelhamid Ibn Badis, Argelia · Facultad de Ciencias Exactas</p>
+        </div>
+        <span class="badge" data-i18n="edu2B">Máster</span>
+      </article>
+      <article class="edu">
+        <span class="yr">2018</span>
+        <div>
+          <h3 data-i18n="edu3T">Licenciatura en Informática — Sistemas Informáticos</h3>
+          <p data-i18n="edu3P">Universidad Abdelhamid Ibn Badis, Argelia · Facultad de Ciencias Exactas</p>
+        </div>
+        <span class="badge" data-i18n="edu3B">Licenciatura</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ALL REPOS -->
+  <section id="repos">
+    <div class="sec-head"><span class="no">06</span><h2 data-i18n="reposTitle">Todos mis repositorios públicos</h2></div>
+    <p class="sec-sub" data-i18n="reposSub">Los 16 repositorios públicos de mi cuenta de GitHub, de los proyectos recientes a mis primeros pasos como desarrollador full-stack.</p>
+    <div class="repo-tools">
+      <div class="filters" role="group" id="repoFilters">
+        <button type="button" data-filter="all" aria-pressed="true" data-i18n="fAll">Todos</button>
+        <button type="button" data-filter="backend" aria-pressed="false" data-i18n="fBackend">Backend y web</button>
+        <button type="button" data-filter="systems" aria-pressed="false" data-i18n="fSystems">Sistemas y DevOps</button>
+        <button type="button" data-filter="learning" aria-pressed="false" data-i18n="fLearning">Aprendizaje</button>
+      </div>
+      <label class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="repoSearch" autocomplete="off">
+      </label>
+    </div>
+    <p class="repo-count" id="repoCount" aria-live="polite"></p>
+    <div class="repos" id="repoGrid"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:0">
+    <div class="contact">
+      <h2 data-i18n="contactTitle">Trabajemos juntos</h2>
+      <p class="c-sub" data-i18n-html="contactSub">Busco un puesto de <b>Python backend/full-stack</b>, <b>desarrollador Odoo</b> o <b>sistemas y soporte IT</b> en España o Francia, también en remoto. Escríbeme y hablamos en español, francés o inglés.</p>
+      <div class="c-actions">
+        <a class="btn light" href="mailto:madjid2714@gmail.com">✉ madjid2714@gmail.com</a>
+        <button class="btn ghost" type="button" id="copyEmail" data-i18n="copyEmail">Copiar correo</button>
+        <a class="btn ghost" href="https://github.com/madjid2714" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/mohamed-meddah-a26288136" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <p class="copy-msg" id="copyMsg" aria-live="polite"></p>
+      <div class="c-meta">
+        <span>◎ <b>Bilbao</b> · <span data-i18n="metaLoc">España / Francia / remoto</span></span>
+        <span>GitHub · <b>@madjid2714</b></span>
+        <span data-i18n="metaLangs">Árabe · Francés · Inglés · Español</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 Mohamed Madjid Meddah — Bilbao</span>
+    <span>
+      <a href="https://github.com/madjid2714" target="_blank" rel="noopener">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/mohamed-meddah-a26288136" target="_blank" rel="noopener">LinkedIn</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:madjid2714@gmail.com">madjid2714@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="#top" data-i18n="backTop">Volver arriba ↑</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+var I18N = {
+es:{
+  brandSub:"Python · Odoo · Sistemas",
+  navAbout:"Perfil",navXp:"Experiencia",navProjects:"Proyectos",navSkills:"Competencias",navRepos:"Repositorios",navContact:"Contacto",
+  avail:"Disponible para nuevas oportunidades",
+  role:"Ingeniero de desarrollo de software",
+  pitch:"Desarrollador de aplicaciones con <strong>4 años de experiencia</strong> en empresas de servicios digitales, especializado en <strong>Python y Odoo</strong>, con una base sólida en administración de sistemas Linux, DevOps y soporte informático. Acostumbrado a equipos multidisciplinarios y a proyectos innovadores de código abierto.",
+  ctaProjects:"Ver proyectos",ctaContact:"Contactar",
+  locLine:"Bilbao · España / Francia / remoto",
+  termStatus:"Python / Odoo / Sistemas IT — España · Francia · remoto",
+  stat1:"años de experiencia en servicios digitales",
+  stat2:"versiones de Odoo instaladas y mantenidas",
+  stat3:"repositorios públicos en GitHub",
+  stat4:"idiomas: árabe, francés, inglés y español",
+  aboutTitle:"Un perfil entre el código y la infraestructura",
+  aboutSub:"Mi recorrido combina desarrollo de aplicaciones, ERP y administración de sistemas. Esa triple mirada me permite construir una herramienta de negocio, desplegarla y mantenerla en producción. Busco puestos de Python backend/full-stack, desarrollador Odoo y sistemas/soporte IT en España y Francia, también en remoto.",
+  track1T:"Python backend & full-stack",
+  track1P:"Aplicaciones web y APIs con <b>Django / Django REST Framework</b> y <b>Flask</b>, bases de datos SQL y front-end con JavaScript, HTML/CSS. Análisis de necesidades y desarrollo de herramientas de negocio a medida.",
+  track2T:"Desarrollador Odoo / ERP",
+  track2P:"Instalación, configuración y <b>actualización de módulos Odoo</b> de la V8 a la V16, corrección de errores, pruebas funcionales y documentación, con integración y despliegue mediante GitLab y Docker.",
+  track3T:"Sistemas y soporte IT",
+  track3P:"Administración <b>Linux (Debian/Ubuntu)</b>, redes locales, virtualización con <b>Docker, KVM y Proxmox</b>, monitorización, copias de seguridad y mantenimiento y soporte microinformático.",
+  xpTitle:"Experiencia laboral",
+  xpSub:"Tres etapas complementarias: desarrollo freelance, administración de sistemas y desarrollo ERP.",
+  xp1Where:"Mauricio · Freelance",xp1T:"Programador informático",
+  xp1a:"Análisis de necesidades con el cliente y traducción a <b>herramientas de negocio</b>.",
+  xp1b:"Desarrollo de aplicaciones con <b>Django</b>.",
+  xp1c:"Trabajo en equipo multidisciplinario, en un entorno de servicios digitales.",
+  xp2Where:"Argelia",xp2T:"Administrador de sistemas",
+  xp2a:"Instalación y supervisión de aplicaciones en entorno <b>Linux</b>.",
+  xp2b:"Automatización de tareas de desarrollo y <b>despliegue de software</b>.",
+  xp2c:"Monitorización de infraestructura: rendimiento, errores y fallos.",
+  xp2d:"Sistemas de <b>copia de seguridad y restauración</b>; virtualización con Docker, KVM y Proxmox.",
+  xp2e:"Formación de nuevos becarios.",
+  xp3Where:"Argelia",xp3T:"Desarrollador Odoo / Python",
+  xp3a:"Escritura de código según especificaciones, análisis y <b>corrección de errores</b>.",
+  xp3b:"Actualización y versionado de <b>módulos Odoo</b>; instalación y configuración del ERP (V8 a V16).",
+  xp3c:"Documentación y <b>pruebas funcionales</b>.",
+  xp3d:"Integración y despliegue con <b>GitLab y Docker</b>.",
+  projTitle:"Proyectos destacados",
+  projSub:"Una selección de mi GitHub que resume mi perfil: redes, backend Django, gestión con PHP y APIs con Flask.",
+  p1Kind:"Redes locales · 2026",
+  p1Desc:"Presentación interactiva <b>trilingüe</b> del proyecto de red local de dos plantas (certificación IFCT0209) para <b>Madvora Services</b>: 15 profesionales en 260 m², con diseño de VLANs, direccionamiento IPv4, seguridad, cableado estructurado, presupuesto y simulación en Packet Tracer.",
+  tagNet:"Redes locales",tagSec:"Seguridad",
+  p2Kind:"Backend · API",
+  p2Desc:"Panel de últimas noticias con <b>Django y Django REST Framework</b> sobre PostgreSQL (front-end Angular previsto), con Celery, documentación Swagger, despliegue con Docker y <b>optimización de la base de datos</b>.",
+  p3Kind:"Aplicación web · Mi repo más estrellado",chipMgmt:"Gestión",
+  p3Desc:"Sistema en <b>PHP</b> que automatiza la <b>gestión y asignación de proyectos de fin de estudios</b> (PFE). Es mi repositorio más estrellado en GitHub.",
+  tagAuto:"Automatización",
+  p4Kind:"Backend · API REST",
+  p4Desc:"API REST con <b>Flask</b> que expone, según la ruta solicitada, la información de una base de datos <b>SQLite (Chinook)</b>.",
+  viewRepo:"Ver en GitHub",
+  skillsTitle:"Competencias técnicas",
+  skillsSub:"Del lenguaje al servidor: lo que uso para construir, desplegar y mantener aplicaciones.",
+  sk1T:"Lenguajes e integración",sk1H:"Mi caja de herramientas diaria, con Python a la cabeza.",
+  sk2T:"Frameworks y ERP",sk2H:"Aplicaciones de negocio y APIs listas para producción.",
+  sk3T:"DevOps y servidores",sk3H:"Versionado, contenedores y servicios web seguros.",
+  sk4T:"Sistemas, redes y soporte",sk4H:"Infraestructura virtualizada y soporte microinformático.",
+  tagLocalNet:"Redes locales",tagSupport:"Mantenimiento y soporte IT",
+  eduTitle:"Formación",
+  eduSub:"Base universitaria en informática, completada con una especialización en sistemas microinformáticos en Bilbao.",
+  edu1T:"Sistemas Microinformáticos (IFCT0209) — especialidad completa",edu1B:"Certificado profesional",
+  edu2T:"Máster en Informática — Ingeniería de Sistemas de Información",
+  edu2P:"Universidad Abdelhamid Ibn Badis, Argelia · Facultad de Ciencias Exactas",edu2B:"Máster",
+  edu3T:"Licenciatura en Informática — Sistemas Informáticos",
+  edu3P:"Universidad Abdelhamid Ibn Badis, Argelia · Facultad de Ciencias Exactas",edu3B:"Licenciatura",
+  reposTitle:"Todos mis repositorios públicos",
+  reposSub:"Los 16 repositorios públicos de mi cuenta de GitHub, de los proyectos recientes a mis primeros pasos como desarrollador full-stack.",
+  fAll:"Todos",fBackend:"Backend y web",fSystems:"Sistemas y DevOps",fLearning:"Aprendizaje",
+  searchPh:"Buscar un repositorio…",
+  repoCountOne:"1 repositorio",repoCountMany:"{n} repositorios",
+  repoEmpty:"Ningún repositorio coincide con tu búsqueda.",
+  contactTitle:"Trabajemos juntos",
+  contactSub:"Busco un puesto de <b>Python backend/full-stack</b>, <b>desarrollador Odoo</b> o <b>sistemas y soporte IT</b> en España o Francia, también en remoto. Escríbeme y hablamos en español, francés o inglés.",
+  copyEmail:"Copiar correo",copied:"✓ Correo copiado: madjid2714@gmail.com",copyFail:"Copia manual: madjid2714@gmail.com",
+  metaLoc:"España / Francia / remoto",metaLangs:"Árabe · Francés · Inglés · Español",
+  backTop:"Volver arriba ↑",
+  langsTitle:["Árabe","Francés","Inglés","Español"],
+  langsLvl:["Lengua materna","Nivel superior","Nivel medio","Nivel medio"]
+},
+en:{
+  brandSub:"Python · Odoo · Systems",
+  navAbout:"Profile",navXp:"Experience",navProjects:"Projects",navSkills:"Skills",navRepos:"Repositories",navContact:"Contact",
+  avail:"Open to new opportunities",
+  role:"Software Development Engineer",
+  pitch:"Application developer with <strong>4 years of experience</strong> in digital services companies, specialised in <strong>Python and Odoo</strong>, with a solid background in Linux systems administration, DevOps and IT support. Used to multidisciplinary teams and innovative open-source projects.",
+  ctaProjects:"View projects",ctaContact:"Get in touch",
+  locLine:"Bilbao · Spain / France / remote",
+  termStatus:"Python / Odoo / IT Systems — Spain · France · remote",
+  stat1:"years of experience in digital services",
+  stat2:"Odoo versions installed and maintained",
+  stat3:"public repositories on GitHub",
+  stat4:"languages: Arabic, French, English and Spanish",
+  aboutTitle:"A profile between code and infrastructure",
+  aboutSub:"My path combines application development, ERP and systems administration. That triple perspective lets me build a business tool, deploy it and keep it running in production. I am looking for Python backend/full-stack, Odoo developer and IT systems/support roles in Spain and France, including remote.",
+  track1T:"Python backend & full-stack",
+  track1P:"Web applications and APIs with <b>Django / Django REST Framework</b> and <b>Flask</b>, SQL databases and front-end work with JavaScript, HTML/CSS. Needs analysis and custom business tools.",
+  track2T:"Odoo / ERP developer",
+  track2P:"Installation, configuration and <b>upgrading of Odoo modules</b> from V8 to V16, bug fixing, functional testing and documentation, with integration and deployment through GitLab and Docker.",
+  track3T:"IT systems & support",
+  track3P:"<b>Linux (Debian/Ubuntu)</b> administration, local networks, virtualisation with <b>Docker, KVM and Proxmox</b>, monitoring, backups, and computer maintenance and support.",
+  xpTitle:"Work experience",
+  xpSub:"Three complementary stages: freelance development, systems administration and ERP development.",
+  xp1Where:"Mauritius · Freelance",xp1T:"Software developer",
+  xp1a:"Needs analysis with the client, turned into <b>business tools</b>.",
+  xp1b:"Application development with <b>Django</b>.",
+  xp1c:"Multidisciplinary teamwork in a digital services environment.",
+  xp2Where:"Algeria",xp2T:"Systems administrator",
+  xp2a:"Installation and supervision of applications in a <b>Linux</b> environment.",
+  xp2b:"Automation of development and <b>software deployment</b> tasks.",
+  xp2c:"Infrastructure monitoring: performance, errors and failures.",
+  xp2d:"<b>Backup and restore</b> systems; virtualisation with Docker, KVM and Proxmox.",
+  xp2e:"Training new interns.",
+  xp3Where:"Algeria",xp3T:"Odoo / Python developer",
+  xp3a:"Writing code to specification, analysis and <b>bug fixing</b>.",
+  xp3b:"Upgrading and versioning <b>Odoo modules</b>; ERP installation and configuration (V8 to V16).",
+  xp3c:"Documentation and <b>functional testing</b>.",
+  xp3d:"Integration and deployment with <b>GitLab and Docker</b>.",
+  projTitle:"Featured projects",
+  projSub:"A selection from my GitHub that sums up my profile: networking, Django backend, PHP management and Flask APIs.",
+  p1Kind:"Local networks · 2026",
+  p1Desc:"Interactive <b>trilingual</b> presentation of the two-floor local network project (IFCT0209 certification) for <b>Madvora Services</b>: 15 professionals across 260 m², with VLAN design, IPv4 addressing, security, structured cabling, budget and Packet Tracer simulation.",
+  tagNet:"Local networks",tagSec:"Security",
+  p2Kind:"Backend · API",
+  p2Desc:"Latest-news dashboard built with <b>Django and Django REST Framework</b> on PostgreSQL (Angular front-end planned), with Celery, Swagger documentation, Docker deployment and <b>database optimisation</b>.",
+  p3Kind:"Web application · My most-starred repo",chipMgmt:"Management",
+  p3Desc:"A <b>PHP</b> system that automates the <b>management and assignment of end-of-study projects</b> (PFE). It is my most-starred repository on GitHub.",
+  tagAuto:"Automation",
+  p4Kind:"Backend · REST API",
+  p4Desc:"REST API built with <b>Flask</b> that serves, depending on the requested route, data from a <b>SQLite database (Chinook)</b>.",
+  viewRepo:"View on GitHub",
+  skillsTitle:"Technical skills",
+  skillsSub:"From language to server: what I use to build, deploy and maintain applications.",
+  sk1T:"Languages & integration",sk1H:"My daily toolbox, with Python first.",
+  sk2T:"Frameworks & ERP",sk2H:"Business applications and production-ready APIs.",
+  sk3T:"DevOps & servers",sk3H:"Version control, containers and secure web services.",
+  sk4T:"Systems, networks & support",sk4H:"Virtualised infrastructure and computer support.",
+  tagLocalNet:"Local networks",tagSupport:"IT maintenance & support",
+  eduTitle:"Education",
+  eduSub:"A university background in computer science, completed with a specialisation in microcomputer systems in Bilbao.",
+  edu1T:"Microcomputer Systems (IFCT0209) — full specialisation",edu1B:"Professional certificate",
+  edu2T:"Master's in Computer Science — Information Systems Engineering",
+  edu2P:"Abdelhamid Ibn Badis University, Algeria · Faculty of Exact Sciences",edu2B:"Master's",
+  edu3T:"Bachelor's in Computer Science — Computer Systems",
+  edu3P:"Abdelhamid Ibn Badis University, Algeria · Faculty of Exact Sciences",edu3B:"Bachelor's",
+  reposTitle:"All my public repositories",
+  reposSub:"The 16 public repositories on my GitHub account, from recent projects to my first steps as a full-stack developer.",
+  fAll:"All",fBackend:"Backend & web",fSystems:"Systems & DevOps",fLearning:"Learning",
+  searchPh:"Search a repository…",
+  repoCountOne:"1 repository",repoCountMany:"{n} repositories",
+  repoEmpty:"No repository matches your search.",
+  contactTitle:"Let's work together",
+  contactSub:"I am looking for a <b>Python backend/full-stack</b>, <b>Odoo developer</b> or <b>IT systems & support</b> role in Spain or France, including remote. Write to me — we can talk in Spanish, French or English.",
+  copyEmail:"Copy email",copied:"✓ Email copied: madjid2714@gmail.com",copyFail:"Copy manually: madjid2714@gmail.com",
+  metaLoc:"Spain / France / remote",metaLangs:"Arabic · French · English · Spanish",
+  backTop:"Back to top ↑",
+  langsTitle:["Arabic","French","English","Spanish"],
+  langsLvl:["Native language","Advanced","Intermediate","Intermediate"]
+},
+fr:{
+  brandSub:"Python · Odoo · Systèmes",
+  navAbout:"Profil",navXp:"Expérience",navProjects:"Projets",navSkills:"Compétences",navRepos:"Dépôts",navContact:"Contact",
+  avail:"Disponible pour de nouvelles opportunités",
+  role:"Ingénieur en développement logiciel",
+  pitch:"Développeur d'applications avec <strong>4 ans d'expérience</strong> dans des entreprises de services numériques, spécialisé en <strong>Python et Odoo</strong>, avec une base solide en administration de systèmes Linux, DevOps et support informatique. Habitué aux équipes multidisciplinaires et aux projets open source innovants.",
+  ctaProjects:"Voir les projets",ctaContact:"Me contacter",
+  locLine:"Bilbao · Espagne / France / télétravail",
+  termStatus:"Python / Odoo / Systèmes IT — Espagne · France · télétravail",
+  stat1:"ans d'expérience dans les services numériques",
+  stat2:"versions d'Odoo installées et maintenues",
+  stat3:"dépôts publics sur GitHub",
+  stat4:"langues : arabe, français, anglais et espagnol",
+  aboutTitle:"Un profil entre le code et l'infrastructure",
+  aboutSub:"Mon parcours combine développement d'applications, ERP et administration de systèmes. Ce triple regard me permet de construire un outil métier, de le déployer et de le maintenir en production. Je cherche un poste de développeur Python backend/full-stack, développeur Odoo ou systèmes/support IT en Espagne et en France, y compris en télétravail.",
+  track1T:"Python backend & full-stack",
+  track1P:"Applications web et API avec <b>Django / Django REST Framework</b> et <b>Flask</b>, bases de données SQL et front-end en JavaScript, HTML/CSS. Analyse des besoins et outils métier sur mesure.",
+  track2T:"Développeur Odoo / ERP",
+  track2P:"Installation, configuration et <b>mise à jour de modules Odoo</b> de la V8 à la V16, correction de bugs, tests fonctionnels et documentation, avec intégration et déploiement via GitLab et Docker.",
+  track3T:"Systèmes et support IT",
+  track3P:"Administration <b>Linux (Debian/Ubuntu)</b>, réseaux locaux, virtualisation avec <b>Docker, KVM et Proxmox</b>, supervision, sauvegardes, maintenance et support micro-informatique.",
+  xpTitle:"Expérience professionnelle",
+  xpSub:"Trois étapes complémentaires : développement freelance, administration de systèmes et développement ERP.",
+  xp1Where:"Maurice · Freelance",xp1T:"Développeur logiciel",
+  xp1a:"Analyse des besoins avec le client et traduction en <b>outils métier</b>.",
+  xp1b:"Développement d'applications avec <b>Django</b>.",
+  xp1c:"Travail en équipe multidisciplinaire, dans un environnement de services numériques.",
+  xp2Where:"Algérie",xp2T:"Administrateur systèmes",
+  xp2a:"Installation et supervision d'applications en environnement <b>Linux</b>.",
+  xp2b:"Automatisation des tâches de développement et de <b>déploiement logiciel</b>.",
+  xp2c:"Supervision de l'infrastructure : performances, erreurs et pannes.",
+  xp2d:"Systèmes de <b>sauvegarde et restauration</b> ; virtualisation avec Docker, KVM et Proxmox.",
+  xp2e:"Formation des nouveaux stagiaires.",
+  xp3Where:"Algérie",xp3T:"Développeur Odoo / Python",
+  xp3a:"Écriture de code selon les spécifications, analyse et <b>correction de bugs</b>.",
+  xp3b:"Mise à jour et versionnage de <b>modules Odoo</b> ; installation et configuration de l'ERP (V8 à V16).",
+  xp3c:"Documentation et <b>tests fonctionnels</b>.",
+  xp3d:"Intégration et déploiement avec <b>GitLab et Docker</b>.",
+  projTitle:"Projets en vedette",
+  projSub:"Une sélection de mon GitHub qui résume mon profil : réseaux, backend Django, gestion en PHP et API Flask.",
+  p1Kind:"Réseaux locaux · 2026",
+  p1Desc:"Présentation interactive <b>trilingue</b> du projet de réseau local sur deux étages (certification IFCT0209) pour <b>Madvora Services</b> : 15 professionnels sur 260 m², avec conception de VLAN, adressage IPv4, sécurité, câblage structuré, budget et simulation Packet Tracer.",
+  tagNet:"Réseaux locaux",tagSec:"Sécurité",
+  p2Kind:"Backend · API",
+  p2Desc:"Tableau de bord d'actualités avec <b>Django et Django REST Framework</b> sur PostgreSQL (front-end Angular prévu), avec Celery, documentation Swagger, déploiement Docker et <b>optimisation de la base de données</b>.",
+  p3Kind:"Application web · Mon dépôt le plus étoilé",chipMgmt:"Gestion",
+  p3Desc:"Système en <b>PHP</b> qui automatise la <b>gestion et l'attribution des projets de fin d'études</b> (PFE). C'est mon dépôt le plus étoilé sur GitHub.",
+  tagAuto:"Automatisation",
+  p4Kind:"Backend · API REST",
+  p4Desc:"API REST avec <b>Flask</b> qui expose, selon la route demandée, les informations d'une base de données <b>SQLite (Chinook)</b>.",
+  viewRepo:"Voir sur GitHub",
+  skillsTitle:"Compétences techniques",
+  skillsSub:"Du langage au serveur : ce que j'utilise pour construire, déployer et maintenir des applications.",
+  sk1T:"Langages et intégration",sk1H:"Ma boîte à outils quotidienne, Python en tête.",
+  sk2T:"Frameworks et ERP",sk2H:"Applications métier et API prêtes pour la production.",
+  sk3T:"DevOps et serveurs",sk3H:"Versionnage, conteneurs et services web sécurisés.",
+  sk4T:"Systèmes, réseaux et support",sk4H:"Infrastructure virtualisée et support micro-informatique.",
+  tagLocalNet:"Réseaux locaux",tagSupport:"Maintenance et support IT",
+  eduTitle:"Formation",
+  eduSub:"Base universitaire en informatique, complétée par une spécialisation en systèmes micro-informatiques à Bilbao.",
+  edu1T:"Systèmes Micro-informatiques (IFCT0209) — spécialité complète",edu1B:"Certificat professionnel",
+  edu2T:"Master en Informatique — Ingénierie des Systèmes d'Information",
+  edu2P:"Université Abdelhamid Ibn Badis, Algérie · Faculté des Sciences Exactes",edu2B:"Master",
+  edu3T:"Licence en Informatique — Systèmes Informatiques",
+  edu3P:"Université Abdelhamid Ibn Badis, Algérie · Faculté des Sciences Exactes",edu3B:"Licence",
+  reposTitle:"Tous mes dépôts publics",
+  reposSub:"Les 16 dépôts publics de mon compte GitHub, des projets récents à mes premiers pas de développeur full-stack.",
+  fAll:"Tous",fBackend:"Backend et web",fSystems:"Systèmes et DevOps",fLearning:"Apprentissage",
+  searchPh:"Rechercher un dépôt…",
+  repoCountOne:"1 dépôt",repoCountMany:"{n} dépôts",
+  repoEmpty:"Aucun dépôt ne correspond à votre recherche.",
+  contactTitle:"Travaillons ensemble",
+  contactSub:"Je cherche un poste de <b>développeur Python backend/full-stack</b>, <b>développeur Odoo</b> ou <b>systèmes et support IT</b> en Espagne ou en France, y compris en télétravail. Écrivez-moi, nous pouvons échanger en espagnol, français ou anglais.",
+  copyEmail:"Copier l'e-mail",copied:"✓ E-mail copié : madjid2714@gmail.com",copyFail:"Copie manuelle : madjid2714@gmail.com",
+  metaLoc:"Espagne / France / télétravail",metaLangs:"Arabe · Français · Anglais · Espagnol",
+  backTop:"Retour en haut ↑",
+  langsTitle:["Arabe","Français","Anglais","Espagnol"],
+  langsLvl:["Langue maternelle","Niveau supérieur","Niveau intermédiaire","Niveau intermédiaire"]
+}
+};
+
+var LANG_COLORS = {Python:"#3572A5",PHP:"#4F5D95",HTML:"#e34c26",Shell:"#89e051",JavaScript:"#c9a227",CSS:"#563d7c"};
+
+var REPOS = [
+ {name:"madvora-presentacion",cat:"systems",lang:"HTML",stars:1,year:2026,
+  desc:{es:"Presentación interactiva trilingüe del proyecto de red local IFCT0209 para Madvora Services: VLANs, IPv4, seguridad y Packet Tracer.",
+        en:"Interactive trilingual presentation of the IFCT0209 local network project for Madvora Services: VLANs, IPv4, security and Packet Tracer.",
+        fr:"Présentation interactive trilingue du projet de réseau local IFCT0209 pour Madvora Services : VLAN, IPv4, sécurité et Packet Tracer."}},
+ {name:"news_api",cat:"backend",lang:"Python",stars:2,year:2025,
+  desc:{es:"Panel de noticias con Django, Django REST y PostgreSQL (Angular previsto), Celery, Swagger, Docker y optimización de base de datos.",
+        en:"News dashboard with Django, Django REST and PostgreSQL (Angular planned), Celery, Swagger, Docker and database optimisation.",
+        fr:"Tableau de bord d'actualités avec Django, Django REST et PostgreSQL (Angular prévu), Celery, Swagger, Docker et optimisation de base de données."}},
+ {name:"pfe_management_system",cat:"backend",lang:"PHP",stars:11,year:2025,
+  desc:{es:"Automatiza la gestión y asignación de proyectos de fin de estudios. Mi repositorio más estrellado.",
+        en:"Automates the management and assignment of end-of-study projects. My most-starred repository.",
+        fr:"Automatise la gestion et l'attribution des projets de fin d'études. Mon dépôt le plus étoilé."}},
+ {name:"flask_simple_API",cat:"backend",lang:"Python",stars:2,year:2022,
+  desc:{es:"API REST con Flask sobre una base de datos SQLite (Chinook), según la ruta solicitada.",
+        en:"REST API built with Flask over a SQLite database (Chinook), depending on the requested route.",
+        fr:"API REST avec Flask sur une base de données SQLite (Chinook), selon la route demandée."}},
+ {name:"django_blog",cat:"backend",lang:"JavaScript",stars:1,year:2022,
+  desc:{es:"Blog desarrollado con Django.",
+        en:"Blog built with Django.",
+        fr:"Blog développé avec Django."}},
+ {name:"project_portfolio",cat:"backend",lang:"CSS",stars:0,year:2022,
+  desc:{es:"Mi primer proyecto con Django: un portfolio personal.",
+        en:"My first Django project: a personal portfolio.",
+        fr:"Mon premier projet Django : un portfolio personnel."}},
+ {name:"efp_management",cat:"backend",lang:null,stars:0,year:2022,
+  desc:{es:"Aplicación web para la gestión EFP.",
+        en:"Web application for EFP management.",
+        fr:"Application web pour la gestion EFP."}},
+ {name:"alx-system_engineering-devops",cat:"systems",lang:"Shell",stars:0,year:2023,
+  desc:{es:"Aprendizaje de ingeniería de sistemas y DevOps en ALX: Linux, shell y automatización.",
+        en:"Systems engineering and DevOps learning at ALX: Linux, shell and automation.",
+        fr:"Apprentissage de l'ingénierie système et DevOps chez ALX : Linux, shell et automatisation."}},
+ {name:"alx-zero_day",cat:"learning",lang:"Shell",stars:0,year:2023,
+  desc:{es:"Primer repositorio como estudiante ALX de ingeniería full-stack.",
+        en:"First repository as an ALX full-stack engineering student.",
+        fr:"Premier dépôt en tant qu'étudiant ALX en ingénierie full-stack."}},
+ {name:"alx-pre_course",cat:"learning",lang:"Shell",stars:0,year:2023,
+  desc:{es:"Curso preparatorio ALX: primeros pasos como desarrollador full-stack.",
+        en:"ALX pre-course: first steps as a full-stack developer.",
+        fr:"Pré-cours ALX : premiers pas de développeur full-stack."}},
+ {name:"zero_day",cat:"learning",lang:null,stars:0,year:2023,
+  desc:{es:"Mi primer repositorio como ingeniero full-stack.",
+        en:"My first repository as a full-stack engineer.",
+        fr:"Mon premier dépôt en tant qu'ingénieur full-stack."}},
+ {name:"Zookeeper",cat:"learning",lang:"Python",stars:1,year:2022,
+  desc:{es:"Proyecto para aprender Python con JetBrains Academy.",
+        en:"Project to learn Python with JetBrains Academy.",
+        fr:"Projet pour apprendre Python avec JetBrains Academy."}},
+ {name:"Loan-Calculator",cat:"learning",lang:"Python",stars:1,year:2022,
+  desc:{es:"Calculadora de préstamos en Python.",
+        en:"Loan calculator in Python.",
+        fr:"Calculateur de prêt en Python."}},
+ {name:"Simple-Chatty-Bot",cat:"learning",lang:"Python",stars:1,year:2022,
+  desc:{es:"Chatbot sencillo en Python.",
+        en:"Simple chatbot in Python.",
+        fr:"Chatbot simple en Python."}},
+ {name:"Hangman-Game",cat:"learning",lang:"Python",stars:0,year:2022,
+  desc:{es:"El juego del ahorcado en Python: adivina la palabra letra a letra.",
+        en:"The hangman game in Python: guess the word letter by letter.",
+        fr:"Le jeu du pendu en Python : devinez le mot lettre par lettre."}},
+ {name:"github-slideshow",cat:"learning",lang:"HTML",stars:0,year:2022,
+  desc:{es:"Repositorio de formación para practicar con GitHub.",
+        en:"Training repository to practise with GitHub.",
+        fr:"Dépôt de formation pour pratiquer GitHub."}}
+];
+
+var currentLang = "es";
+var currentFilter = "all";
+
+function renderSpokenLangs(){
+  var t = I18N[currentLang];
+  var widths = [100, 85, 55, 55];
+  var html = "";
+  for (var i = 0; i < 4; i++){
+    html += '<div class="lang-card"><div class="name">' + t.langsTitle[i] + '</div>' +
+            '<div class="lvl">' + t.langsLvl[i] + '</div>' +
+            '<div class="bar" aria-hidden="true"><i style="width:' + widths[i] + '%"></i></div></div>';
+  }
+  document.getElementById("spokenLangs").innerHTML = html;
+}
+
+function renderRepos(){
+  var t = I18N[currentLang];
+  var q = document.getElementById("repoSearch").value.trim().toLowerCase();
+  var list = REPOS.filter(function(r){
+    if (currentFilter !== "all" && r.cat !== currentFilter) return false;
+    if (!q) return true;
+    return (r.name + " " + (r.lang || "") + " " + r.desc[currentLang]).toLowerCase().indexOf(q) !== -1;
+  });
+  var grid = document.getElementById("repoGrid");
+  if (!list.length){
+    grid.innerHTML = '<div class="repo-empty">' + t.repoEmpty + '</div>';
+  } else {
+    grid.innerHTML = list.map(function(r){
+      var meta = "";
+      if (r.lang) meta += '<span class="langdot"><i style="background:' + (LANG_COLORS[r.lang] || "#888") + '"></i>' + r.lang + '</span>';
+      if (r.stars) meta += '<span class="st">★ ' + r.stars + '</span>';
+      meta += '<span>' + r.year + '</span>';
+      return '<a class="repo" href="https://github.com/madjid2714/' + r.name + '" target="_blank" rel="noopener">' +
+        '<span class="r-top"><span class="r-ico" aria-hidden="true">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>' +
+        '<span class="r-name">' + r.name + '</span></span>' +
+        '<p class="r-desc">' + r.desc[currentLang] + '</p>' +
+        '<span class="r-meta">' + meta + '</span></a>';
+    }).join("");
+  }
+  document.getElementById("repoCount").textContent =
+    list.length === 1 ? t.repoCountOne : t.repoCountMany.replace("{n}", list.length);
+}
+
+function setLang(lang){
+  currentLang = lang;
+  var t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (t[k] != null) el.textContent = t[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-html");
+    if (t[k] != null) el.innerHTML = t[k];
+  });
+  document.getElementById("repoSearch").placeholder = t.searchPh;
+  document.getElementById("copyMsg").textContent = "";
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+  });
+  renderSpokenLangs();
+  renderRepos();
+}
+
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
+document.querySelectorAll("#repoFilters button").forEach(function(b){
+  b.addEventListener("click", function(){
+    currentFilter = b.getAttribute("data-filter");
+    document.querySelectorAll("#repoFilters button").forEach(function(x){
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    renderRepos();
+  });
+});
+document.getElementById("repoSearch").addEventListener("input", renderRepos);
+
+document.getElementById("copyEmail").addEventListener("click", function(){
+  var t = I18N[currentLang];
+  var msg = document.getElementById("copyMsg");
+  function done(ok){ msg.textContent = ok ? t.copied : t.copyFail; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText("madjid2714@gmail.com").then(function(){ done(true); }, function(){ done(false); });
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = "madjid2714@gmail.com";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    done(ok);
+  }
+});
+
+setLang("es");
+</script>
+</body>
+</html>
